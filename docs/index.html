@@ -24,50 +24,59 @@ small{color:#475569;line-height:1.45;display:block;margin-top:6px}
 table.map{border-collapse:collapse;width:100%;margin:10px 0}table.map td{border-bottom:1px solid #dbeafe;padding:7px 8px;font-size:14px;text-align:left}
 .qitem{background:#fff;color:#16233a;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.55}
 .faq{margin:28px 0 8px}.faq h2{margin:0 0 6px}.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}.faq-card{background:#fff;color:#16233a;border-radius:14px;padding:16px;line-height:1.55}.faq-card h3{margin:0 0 8px}.faq-card p{margin:0 0 8px}.faq-card ul{margin:8px 0 0;padding-left:20px}.faq-card li{margin:5px 0}.faq .small{color:#bcd0ee;line-height:1.5}
+.langbar{display:flex;gap:8px;align-items:center;margin:0 0 18px}
+.langbar button{background:transparent;border:1px solid #7aa2d6;color:#dbeafe}
+.langbar button.active{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.honest{color:#8fb0dd;font-size:13px;line-height:1.5;margin:10px 0 0}
 .note{background:#122c52;border-left:4px solid #6ec3ff;padding:14px 16px;border-radius:10px;line-height:1.55}
 </style></head><body><main>
+<div class="langbar" role="group" aria-label="Language / Idioma">
+<button type="button" id="langPt" onclick="setLang('pt')">Português</button>
+<button type="button" id="langEn" onclick="setLang('en')">English</button>
+</div>
 <h1>Access Review Tool</h1>
-<p class="sub"><strong>Em 10 segundos:</strong> você entrega a lista de usuários de um sistema e a ferramenta devolve quem é risco agora — ex-funcionário ainda ativo, conta sem dono, privilégio esquecido — com severidade e ação do auditor. Teste sem instalar nada, direto no navegador, nas 42 contas fictícias de exemplo.</p>
+<p class="sub" id="subtitle"><strong>Em 10 segundos:</strong> você entrega a lista de usuários de um sistema e a ferramenta devolve quem é risco agora — ex-funcionário ainda ativo, conta sem dono, privilégio esquecido — com severidade e ação do auditor. Teste sem instalar nada, direto no navegador, nas 42 contas fictícias de exemplo.</p>
+<p class="honest" id="honestNote"></p>
 <div class="flow">
-<div class="flow-box"><strong>📋 CSV de usuários</strong><span>Lista de contas exportada do sistema</span></div>
+<div class="flow-box"><strong id="flow1t">📋 CSV de usuários</strong><span id="flow1s">Lista de contas exportada do sistema</span></div>
 <div class="flow-arrow">→</div>
-<div class="flow-box"><strong>🔎 5 regras de auditoria</strong><span>Dono · desligamento · privilégio · dormência · aprovador</span></div>
+<div class="flow-box"><strong id="flow2t">🔎 5 regras de auditoria</strong><span id="flow2s">Dono · desligamento · privilégio · dormência · aprovador</span></div>
 <div class="flow-arrow">→</div>
-<div class="flow-box"><strong>🚨 Relatório de achados</strong><span>Severidade + ação do auditor por conta</span></div>
+<div class="flow-box"><strong id="flow3t">🚨 Relatório de achados</strong><span id="flow3s">Severidade + ação do auditor por conta</span></div>
 </div>
-<p class="sub"><strong>Para quem serve:</strong> analista de GRC ou auditor júnior fazendo a revisão trimestral de acessos do SOC 2 CC6, e empresa pequena sem time de segurança que quer descobrir conta perigosa antes de virar incidente.</p>
+<p class="sub" id="whoFor"><strong>Para quem serve:</strong> analista de GRC ou auditor júnior fazendo a revisão trimestral de acessos do SOC 2 CC6, e empresa pequena sem time de segurança que quer descobrir conta perigosa antes de virar incidente.</p>
 <section class="upload" id="upload">
-<h2 style="margin-top:0">📎 Anexe sua planilha do jeito que ela está</h2>
-<p>CSV com vírgula, ponto e vírgula ou tab; cabeçalhos em português ou inglês; datas em DD/MM/AAAA ou AAAA-MM-DD. O sistema detecta as colunas, aponta os pontos críticos e ainda sugere melhorias da própria planilha.</p>
+<h2 style="margin-top:0" id="uploadTitle">📎 Anexe sua planilha do jeito que ela está</h2>
+<p id="uploadDesc">CSV com vírgula, ponto e vírgula ou tab; cabeçalhos em português ou inglês; datas em DD/MM/AAAA ou AAAA-MM-DD. O sistema detecta as colunas, aponta os pontos críticos e ainda sugere melhorias da própria planilha.</p>
 <div class="drop" id="drop">
-<p><strong>Arraste o CSV aqui</strong> ou</p>
-<label class="row" style="justify-content:center"><input type="file" id="file" accept=".csv,.txt,.tsv,text/csv" hidden><button type="button" onclick="document.getElementById('file').click()">Anexar minha planilha</button></label>
-<small>Para .xlsx, use a versão Python ou salve como CSV no Excel.</small>
+<p id="dropText"><strong>Arraste o CSV aqui</strong> ou</p>
+<label class="row" style="justify-content:center"><input type="file" id="file" accept=".csv,.txt,.tsv,text/csv" hidden><button type="button" id="attachBtn" onclick="document.getElementById('file').click()">Anexar minha planilha</button></label>
+<small id="xlsxNote">Para .xlsx, use a versão Python ou salve como CSV no Excel.</small>
 </div>
-<p class="privacy"><strong>Privacidade:</strong> o processamento é 100% no seu navegador. Nenhum dado sai do seu PC, nada é enviado para servidor nenhum.</p>
+<p class="privacy" id="privacy"><strong>Privacidade:</strong> o processamento é 100% no seu navegador. Nenhum dado sai do seu PC, nada é enviado para servidor nenhum.</p>
 <div id="uploadResult"></div>
-<p><a href="#faq">Quantas linhas cabem? Por que não jogar numa IA? Veja as perguntas rápidas ↓</a></p>
+<p><a href="#faq" id="faqLink">Quantas linhas cabem? Por que não jogar numa IA? Veja as perguntas rápidas ↓</a></p>
 </section>
 <div class="cards" id="cards"></div>
 <div class="bars" id="bars" aria-label="Distribuição das contas por severidade"></div>
-<div class="row"><button class="ghost" onclick="resetAll()">Voltar ao original</button><span id="status"></span></div>
+<div class="row"><button class="ghost" id="resetBtn" onclick="resetAll()">Voltar ao original</button><span id="status"></span></div>
 <div id="list"></div>
-<p class="note"><strong>Como testar:</strong> clique em “Simular correção” numa conta sinalizada e veja o achado sair da lista, como se o problema tivesse sido resolvido. Para voltar tudo ao começo, clique em “Voltar ao original”.</p>
+<p class="note" id="howToTest"><strong>Como testar:</strong> clique em “Simular correção” numa conta sinalizada e veja o achado sair da lista, como se o problema tivesse sido resolvido. Para voltar tudo ao começo, clique em “Voltar ao original”.</p>
 
 <section class="faq" id="faq" aria-label="Perguntas rápidas">
-<h2>❓ Perguntas rápidas</h2>
-<p class="small">O BO aparece sem você entregar a lista de funcionários para ninguém.</p>
+<h2 id="faqTitle">❓ Perguntas rápidas</h2>
+<p class="small" id="faqSub">O BO aparece sem você entregar a lista de funcionários para ninguém.</p>
 <div class="faq-grid">
-<article class="faq-card">
+<article class="faq-card" id="faq1">
 <h3>🔁 Como funciona?</h3>
 <p><strong>1.</strong> Exporte os usuários do sistema em CSV ou XLSX.<br><strong>2.</strong> Anexe a planilha aqui — na demo, CSV; no Python, CSV ou XLSX.<br><strong>3.</strong> Receba os achados por severidade, a ação recomendada para cada conta e as melhorias da própria planilha.</p>
 </article>
-<article class="faq-card">
+<article class="faq-card" id="faq2">
 <h3>📏 Quantas linhas cabem?</h3>
 <p>Não há uma trava de linhas. No teste com dados fictícios, o Python levou <strong>0,25s para 1 mil</strong>, <strong>1,27s para 10 mil</strong> e <strong>5,62s para 50 mil linhas</strong>, já gerando os relatórios.</p>
 <p>Na demo do navegador, use <strong>até 10 mil linhas</strong> para uma experiência tranquila. Acima disso, divida por sistema ou departamento, ou use a versão Python.</p>
 </article>
-<article class="faq-card">
+<article class="faq-card" id="faq3">
 <h3>🤖 Por que não jogar numa IA?</h3>
 <ul>
 <li><strong>Privacidade:</strong> nome, login e gestor não saem do seu PC; colar a lista numa IA pode expor dados de funcionários.</li>
@@ -77,7 +86,7 @@ table.map{border-collapse:collapse;width:100%;margin:10px 0}table.map td{border-
 </ul>
 <p>A IA pode ajudar depois, a interpretar um resumo sem dados pessoais. Ela não substitui o controle.</p>
 </article>
-<article class="faq-card">
+<article class="faq-card" id="faq4">
 <h3>🚧 O que ela não faz?</h3>
 <ul>
 <li>Não acessa o sistema da sua empresa.</li>
@@ -91,6 +100,152 @@ table.map{border-collapse:collapse;width:100%;margin:10px 0}table.map td{border-
 </main>
 <script>
 const REF=new Date('2026-12-22T00:00:00');
+const I18N={
+pt:{
+ title:'Access Review Tool — teste sem instalar',
+ subtitle:'<strong>Em 10 segundos:</strong> você entrega a lista de usuários de um sistema e a ferramenta devolve quem é risco agora — ex-funcionário ainda ativo, conta sem dono, privilégio esquecido — com severidade e ação do auditor. Teste sem instalar nada, direto no navegador, nas 42 contas fictícias de exemplo.',
+ honest:'Nota honesta: estou em preparação estruturada em SOC 2 e ISO 27001 e estudando inglês para auditoria — a versão em inglês desta página faz parte desse estudo.',
+ flow1t:'📋 CSV de usuários',flow1s:'Lista de contas exportada do sistema',
+ flow2t:'🔎 5 regras de auditoria',flow2s:'Dono · desligamento · privilégio · dormência · aprovador',
+ flow3t:'🚨 Relatório de achados',flow3s:'Severidade + ação do auditor por conta',
+ whoFor:'<strong>Para quem serve:</strong> analista de GRC ou auditor júnior fazendo a revisão trimestral de acessos do SOC 2 CC6, e empresa pequena sem time de segurança que quer descobrir conta perigosa antes de virar incidente.',
+ uploadTitle:'📎 Anexe sua planilha do jeito que ela está',
+ uploadDesc:'CSV com vírgula, ponto e vírgula ou tab; cabeçalhos em português ou inglês; datas em DD/MM/AAAA ou AAAA-MM-DD. O sistema detecta as colunas, aponta os pontos críticos e ainda sugere melhorias da própria planilha.',
+ dropText:'<strong>Arraste o CSV aqui</strong> ou',attachBtn:'Anexar minha planilha',
+ xlsxNote:'Para .xlsx, use a versão Python ou salve como CSV no Excel.',
+ privacy:'<strong>Privacidade:</strong> o processamento é 100% no seu navegador. Nenhum dado sai do seu PC, nada é enviado para servidor nenhum.',
+ faqLink:'Quantas linhas cabem? Por que não jogar numa IA? Veja as perguntas rápidas ↓',
+ resetBtn:'Voltar ao original',
+ howToTest:'<strong>Como testar:</strong> clique em “Simular correção” numa conta sinalizada e veja o achado sair da lista, como se o problema tivesse sido resolvido. Para voltar tudo ao começo, clique em “Voltar ao original”.',
+ faqTitle:'❓ Perguntas rápidas',faqSub:'O BO aparece sem você entregar a lista de funcionários para ninguém.',
+ faq1:'<h3>🔁 Como funciona?</h3><p><strong>1.</strong> Exporte os usuários do sistema em CSV ou XLSX.<br><strong>2.</strong> Anexe a planilha aqui — na demo, CSV; no Python, CSV ou XLSX.<br><strong>3.</strong> Receba os achados por severidade, a ação recomendada para cada conta e as melhorias da própria planilha.</p>',
+ faq2:'<h3>📏 Quantas linhas cabem?</h3><p>Não há uma trava de linhas. No teste com dados fictícios, o Python levou <strong>0,25s para 1 mil</strong>, <strong>1,27s para 10 mil</strong> e <strong>5,62s para 50 mil linhas</strong>, já gerando os relatórios.</p><p>Na demo do navegador, use <strong>até 10 mil linhas</strong> para uma experiência tranquila. Acima disso, divida por sistema ou departamento, ou use a versão Python.</p>',
+ faq3:'<h3>🤖 Por que não jogar numa IA?</h3><ul><li><strong>Privacidade:</strong> nome, login e gestor não saem do seu PC; colar a lista numa IA pode expor dados de funcionários.</li><li><strong>Regra repetível:</strong> a mesma planilha gera o mesmo resultado. Uma IA pode responder diferente ou inventar um detalhe.</li><li><strong>Evidência:</strong> critério documentado e testado serve melhor para uma revisão SOC 2.</li><li><strong>Escala:</strong> milhares de linhas são conferidas de uma vez, sem copiar e colar pedaços.</li></ul><p>A IA pode ajudar depois, a interpretar um resumo sem dados pessoais. Ela não substitui o controle.</p>',
+ faq4:'<h3>🚧 O que ela não faz?</h3><ul><li>Não acessa o sistema da sua empresa.</li><li>Não bloqueia nem altera nenhuma conta sozinha.</li><li>Não substitui a revisão e a decisão de uma pessoa.</li></ul><p>Ela mostra onde olhar primeiro; quem decide e executa é você.</p>',
+ accounts:'contas',sev_crit:'crítico',sev_high:'alto',sev_med:'médio',sev_confirm:'confirmar',sev_clean:'limpas',
+ sev_crit_cap:'Crítico',sev_high_cap:'Alto',sev_med_cap:'Médio',sev_confirm_cap:'Confirmar',sev_clean_cap:'Limpas',
+ qsev_high:'Alto',qsev_med:'Médio',qsev_low:'Baixo',
+ barsLabel:'Distribuição das contas por severidade',
+ statusOriginal:'estado original',statusFixed:'correção(ões) simulada(s)',
+ auditorAction:'Ação do auditor',simulate:'Simular correção',
+ noFindings:'Nenhum achado 🎉',noFindingsText:'Todas as contas sinalizadas foram corrigidas na simulação.',
+ r_generic_t:'Conta genérica',r_generic_d:'Conta sem dono individual — nunca aceita; conta precisa ter dono.',r_generic_a:'Bloquear ou vincular a uma pessoa dona responsável.',
+ r_login_after_t:'Login após desligamento',r_login_after_d:'Possível incidente até provar o contrário.',r_login_after_a:'Bloquear já, preservar logs e investigar.',
+ r_former_t:'Ex-funcionário com acesso ativo',r_former_d:'Sem login após a saída — é a sorte da empresa, e empresa não deve brincar com a sorte.',r_former_a:'Bloquear já e testar o processo de desligamento.',
+ r_priv_no_just_t:'Privilégio sem fundamento',r_priv_no_just_d:'Acesso privilegiado sem fundamento da liberação.',r_priv_no_just_a:'Justificar com fundamento e aprovador, reduzir ou revogar.',
+ r_priv_temp_no_term_t:'Privilégio temporário sem prazo completo',r_priv_temp_no_term_d:'Precisa existir o dia que começou e o dia que vai concluir.',r_priv_temp_no_term_a:'Definir início e conclusão ou revogar.',
+ r_priv_temp_expired_t:'Privilégio temporário vencido',r_priv_temp_expired_d:'Prazo acabou e o acesso continua.',r_priv_temp_expired_a:'Revogar já ou aprovar nova liberação com prazo.',
+ r_priv_review_t:'Revisão de privilégio vencida',r_priv_review_d:'Rotina sem revisão periódica há mais de 90 dias.',r_priv_review_a:'Gestor revisa e registra, ou revoga.',
+ r_priv_type_t:'Tipo de privilégio não informado',r_priv_type_d:'Sem saber se é rotina ou temporário, não dá pra aplicar prazo nem revisão.',r_priv_type_a:'Classificar o privilégio.',
+ r_dormant_t:'Conta dormente',
+ r_dormant_high_d:'Dormente há {days} dias, privilegiada e sem gestor aprovador.',
+ r_dormant_med_d:'Dormente há {days} dias combinada com {combo}.',combo_priv:'privilégio',combo_no_mgr:'ausência de gestor aprovador',
+ r_dormant_a:'Gestor confirma por escrito ou revogar.',
+ r_dormant_confirm_d:'Dormente há {days} dias. Se está parada, ou a pessoa nem sabe que tem acesso ou não faz parte do trabalho dela.',
+ r_dormant_confirm_a:'Confirmar necessidade com o gestor.',
+ r_no_mgr_combined_t:'Sem gestor aprovador (combinado)',r_no_mgr_combined_d:'Imagine quanta coisa sem filtro foi liberada.',r_no_mgr_combined_a:'Identificar quem liberou e confirmar por escrito.',
+ r_no_mgr_t:'Sem gestor aprovador',r_no_mgr_d:'Sinal de alerta: imagine quanta coisa sem filtro foi liberada.',r_no_mgr_a:'Confirmar quem liberou e quem aprova.',
+ q_missing_col:'Coluna faltando: ',q_missing_col_d:'A regra ligada a ela foi pausada ou enfraquecida.',q_missing_col_s:'Adicione essa coluna na exportação do sistema.',
+ q_unmapped_t:'Colunas não reconhecidas',q_unmapped_d:'Não foram usadas: ',q_unmapped_s:'Renomeie para um nome conhecido ou remova.',
+ q_dup_rows_t:'Linhas duplicadas',q_dup_rows_d:' linha(s) repetida(s).',q_dup_rows_s:'Remova as duplicadas na origem.',
+ q_dup_user_t:'Usuário duplicado',q_dup_user_d:'Mesmo login em mais de uma linha: ',q_dup_user_s:'Mantenha uma linha por conta.',
+ q_empty:'Campo vazio: ',q_empty_d:' de {total} conta(s) sem preenchimento.',q_empty_s:'Preencha na origem ou confirme com o gestor.',
+ q_invalid_dates_t:'Datas inválidas',q_invalid_dates_d:'Não deu para ler: ',q_invalid_dates_s:'Use um formato só: AAAA-MM-DD ou DD/MM/AAAA.',
+ q_future_dates_t:'Datas no futuro',q_future_dates_d:'Posterior a hoje: ',q_future_dates_s:'Confira erro de digitação ou relógio do sistema.',
+ q_line:'linha ',q_unknown_status_t:'Status desconhecido',q_unknown_status_d:'Valores não reconhecidos: ',q_unknown_status_s:'Padronize para Ativo/Desligado.',
+ q_self_mgr_t:'Gestor igual ao próprio usuário',q_self_mgr_d:'Autoaprovação aparente em: ',q_self_mgr_s:'Registre o gestor de verdade.',
+ q_email_t:'E-mail no lugar do usuário',q_email_d:' conta(s) por e-mail, ex.: ',q_email_s:'Exporte o login próprio do sistema.',
+ q_messy_t:'Espaços/caixa inconsistentes',q_messy_cells:' célula(s) com espaço sobrando',q_messy_upper:' login(s) com maiúsculas',q_messy_and:' e ',q_messy_s:'Padronize login em minúsculas, sem espaços nas pontas.',
+ alertNoData:'Não achei linhas de dados nessa planilha.',
+ delim_comma:'vírgula',delim_semicolon:'ponto e vírgula',delim_tab:'tab',delim_pipe:'barra vertical',
+ up_read:'contas lidas',up_delim:'Separador detectado:',up_local:'Processado 100% neste navegador; nenhum dado saiu do seu PC.',
+ up_mapping:'Mapeamento de colunas detectado',up_not_used:'não usada',
+ up_improvements:'Melhorias da própria planilha',up_suggestion:'Sugestão',
+ up_clean:'Nenhuma melhoria de qualidade detectada. Base limpa!',
+ up_criticals:'Os pontos críticos da sua planilha estão nos cartões e na lista abaixo.',up_back_example:'Voltar aos dados de exemplo'
+},
+en:{
+ title:'Access Review Tool — try it without installing',
+ subtitle:'<strong>In 10 seconds:</strong> you hand over a system\u2019s user list and the tool hands back who is a risk right now — former employees still active, ownerless accounts, forgotten privilege — with severity and an auditor action. Try it without installing anything, right in your browser, on the 42 fictional sample accounts.',
+ honest:'Honest note: I am in structured preparation in SOC 2 and ISO 27001 and studying English for auditing — the English version of this page is part of that study.',
+ flow1t:'📋 User CSV',flow1s:'Account list exported from the system',
+ flow2t:'🔎 5 audit rules',flow2s:'Owner · termination · privilege · dormancy · approver',
+ flow3t:'🚨 Findings report',flow3s:'Severity + auditor action per account',
+ whoFor:'<strong>Who is this for:</strong> a GRC analyst or junior auditor running the quarterly access review that SOC 2 CC6 calls for, and a small company with no security team that wants to find dangerous accounts before they become an incident.',
+ uploadTitle:'📎 Attach your spreadsheet just as it is',
+ uploadDesc:'CSV with comma, semicolon, or tab; headers in Portuguese or English; dates as DD/MM/YYYY or YYYY-MM-DD. The system detects the columns, flags the critical points, and even suggests improvements for the spreadsheet itself.',
+ dropText:'<strong>Drag the CSV here</strong> or',attachBtn:'Attach my spreadsheet',
+ xlsxNote:'For .xlsx, use the Python version or save as CSV in Excel.',
+ privacy:'<strong>Privacy:</strong> processing is 100% in your browser. No data leaves your PC; nothing is sent to any server.',
+ faqLink:'How many rows can it handle? Why not throw it into an AI? See the quick questions ↓',
+ resetBtn:'Back to original',
+ howToTest:'<strong>How to test:</strong> click “Simulate fix” on a flagged account and watch the finding leave the list, as if the problem had been resolved. To start over, click “Back to original”.',
+ faqTitle:'❓ Quick questions',faqSub:'The problems show up without you handing the employee list to anyone.',
+ faq1:'<h3>🔁 How does it work?</h3><p><strong>1.</strong> Export the system\u2019s users as CSV or XLSX.<br><strong>2.</strong> Attach the spreadsheet here — CSV in the demo; CSV or XLSX in Python.<br><strong>3.</strong> Get findings by severity, the recommended action for each account, and improvements for the spreadsheet itself.</p>',
+ faq2:'<h3>📏 How many rows can it handle?</h3><p>There is no hard row limit. In the test with fictional data, Python took <strong>0.25s for 1,000</strong>, <strong>1.27s for 10,000</strong>, and <strong>5.62s for 50,000 rows</strong>, including report generation.</p><p>In the browser demo, use <strong>up to 10,000 rows</strong> for a smooth experience. Above that, split by system or department, or use the Python version.</p>',
+ faq3:'<h3>🤖 Why not throw it into an AI?</h3><ul><li><strong>Privacy:</strong> names, logins, and managers never leave your PC; pasting the list into an AI can expose employee data.</li><li><strong>Repeatable rules:</strong> the same spreadsheet always produces the same result. An AI can answer differently or invent a detail.</li><li><strong>Evidence:</strong> documented, tested criteria serve a SOC 2 review better.</li><li><strong>Scale:</strong> thousands of rows are checked at once, with no copying and pasting pieces.</li></ul><p>AI can help afterwards, interpreting a summary with no personal data. It does not replace the control.</p>',
+ faq4:'<h3>🚧 What does it not do?</h3><ul><li>It does not access your company\u2019s system.</li><li>It does not block or change any account on its own.</li><li>It does not replace human review and decision.</li></ul><p>It shows where to look first; you decide and act.</p>',
+ accounts:'accounts',sev_crit:'critical',sev_high:'high',sev_med:'medium',sev_confirm:'confirm',sev_clean:'clean',
+ sev_crit_cap:'Critical',sev_high_cap:'High',sev_med_cap:'Medium',sev_confirm_cap:'Confirm',sev_clean_cap:'Clean',
+ qsev_high:'High',qsev_med:'Medium',qsev_low:'Low',
+ barsLabel:'Accounts by severity',
+ statusOriginal:'original state',statusFixed:'simulated fix(es)',
+ auditorAction:'Auditor action',simulate:'Simulate fix',
+ noFindings:'No findings 🎉',noFindingsText:'Every flagged account was fixed in the simulation.',
+ r_generic_t:'Generic account',r_generic_d:'Account with no individual owner — never acceptable; every account needs an owner.',r_generic_a:'Block it or assign a responsible owner.',
+ r_login_after_t:'Login after termination',r_login_after_d:'Possible incident until proven otherwise.',r_login_after_a:'Block now, preserve logs, and investigate.',
+ r_former_t:'Former employee with active access',r_former_d:'No login after leaving — that is the company\u2019s luck, and a company should not gamble on luck.',r_former_a:'Block now and test the termination process.',
+ r_priv_no_just_t:'Privilege with no justification',r_priv_no_just_d:'Privileged access with no documented reason for granting it.',r_priv_no_just_a:'Document the justification and approver, reduce, or revoke.',
+ r_priv_temp_no_term_t:'Temporary privilege without a complete term',r_priv_temp_no_term_d:'There must be a start date and an end date.',r_priv_temp_no_term_a:'Set start and end dates, or revoke.',
+ r_priv_temp_expired_t:'Expired temporary privilege',r_priv_temp_expired_d:'The term ended and the access is still there.',r_priv_temp_expired_a:'Revoke now or approve a new grant with a term.',
+ r_priv_review_t:'Overdue privilege review',r_priv_review_d:'Routine privilege with no periodic review for over 90 days.',r_priv_review_a:'Manager reviews and records it, or revokes.',
+ r_priv_type_t:'Privilege type not informed',r_priv_type_d:'Without knowing if it is routine or temporary, neither term nor review can be applied.',r_priv_type_a:'Classify the privilege.',
+ r_dormant_t:'Dormant account',
+ r_dormant_high_d:'Dormant for {days} days, privileged, and with no approving manager.',
+ r_dormant_med_d:'Dormant for {days} days combined with {combo}.',combo_priv:'privilege',combo_no_mgr:'no approving manager',
+ r_dormant_a:'Manager confirms in writing, or revoke.',
+ r_dormant_confirm_d:'Dormant for {days} days. If it is idle, either the person does not even know they have access or it is not part of their job.',
+ r_dormant_confirm_a:'Confirm the need with the manager.',
+ r_no_mgr_combined_t:'No approving manager (combined)',r_no_mgr_combined_d:'Imagine how much was granted with no filter.',r_no_mgr_combined_a:'Identify who granted it and confirm in writing.',
+ r_no_mgr_t:'No approving manager',r_no_mgr_d:'Warning sign: imagine how much was granted with no filter.',r_no_mgr_a:'Confirm who granted it and who approves.',
+ q_missing_col:'Missing column: ',q_missing_col_d:'The related rule was paused or weakened.',q_missing_col_s:'Add this column to the system export.',
+ q_unmapped_t:'Unrecognized columns',q_unmapped_d:'Not used: ',q_unmapped_s:'Rename to a known name or remove.',
+ q_dup_rows_t:'Duplicate rows',q_dup_rows_d:' repeated row(s).',q_dup_rows_s:'Remove the duplicates at the source.',
+ q_dup_user_t:'Duplicate user',q_dup_user_d:'Same login on more than one row: ',q_dup_user_s:'Keep one row per account.',
+ q_empty:'Empty field: ',q_empty_d:' of {total} account(s) not filled in.',q_empty_s:'Fill it in at the source or confirm with the manager.',
+ q_invalid_dates_t:'Invalid dates',q_invalid_dates_d:'Could not read: ',q_invalid_dates_s:'Use a single format: YYYY-MM-DD or DD/MM/YYYY.',
+ q_future_dates_t:'Future dates',q_future_dates_d:'Later than today: ',q_future_dates_s:'Check for typos or the system clock.',
+ q_line:'row ',q_unknown_status_t:'Unknown status',q_unknown_status_d:'Unrecognized values: ',q_unknown_status_s:'Standardize to Active/Terminated.',
+ q_self_mgr_t:'Manager equal to the user',q_self_mgr_d:'Apparent self-approval in: ',q_self_mgr_s:'Record the real manager.',
+ q_email_t:'E-mail instead of username',q_email_d:' account(s) by e-mail, e.g.: ',q_email_s:'Export the system\u2019s own login.',
+ q_messy_t:'Inconsistent spacing/case',q_messy_cells:' cell(s) with extra spaces',q_messy_upper:' login(s) with uppercase letters',q_messy_and:' and ',q_messy_s:'Standardize logins to lowercase, with no leading/trailing spaces.',
+ alertNoData:'I could not find data rows in this spreadsheet.',
+ delim_comma:'comma',delim_semicolon:'semicolon',delim_tab:'tab',delim_pipe:'pipe',
+ up_read:'accounts read',up_delim:'Detected delimiter:',up_local:'Processed 100% in this browser; no data left your PC.',
+ up_mapping:'Detected column mapping',up_not_used:'not used',
+ up_improvements:'Improvements for the spreadsheet itself',up_suggestion:'Suggestion',
+ up_clean:'No data-quality improvements detected. Clean base!',
+ up_criticals:'The critical points in your spreadsheet are in the cards and list below.',up_back_example:'Back to the sample data'
+}};
+let LANG=(new URLSearchParams(location.search).get('lang')==='en')?'en':'pt';
+function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.pt[k]||k}
+function tpl(k,vars){let out=t(k);for(const v in vars)out=out.split('{'+v+'}').join(vars[v]);return out}
+function applyStatic(){
+ document.documentElement.lang=LANG==='en'?'en':'pt-BR';document.title=t('title');
+ ['subtitle','honestNote','flow1t','flow1s','flow2t','flow2s','flow3t','flow3s','whoFor','uploadTitle','uploadDesc','dropText','attachBtn','xlsxNote','privacy','faqLink','resetBtn','howToTest','faqTitle','faqSub','faq1','faq2','faq3','faq4']
+  .forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=t(id==='honestNote'?'honest':id)});
+ document.getElementById('bars').setAttribute('aria-label',t('barsLabel'));
+ document.getElementById('faq').setAttribute('aria-label',t('faqTitle').replace('❓ ',''));
+ document.getElementById('langPt').classList.toggle('active',LANG==='pt');
+ document.getElementById('langEn').classList.toggle('active',LANG==='en');
+}
+function setLang(lang){
+ LANG=lang==='en'?'en':'pt';
+ try{const u=new URL(location.href);if(LANG==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}
+ applyStatic();if(lastUpload)renderUploadResult();render();
+}
+let lastUpload=null;
+
 const ORIGINAL=[{"username": "ana.souza", "name": "Ana Souza", "account_owner": "Ana Souza", "department": "TI", "employment_status": "Ativo", "approving_manager": "Mariana Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-04", "termination_date": ""}, {"username": "bruno.lima", "name": "Bruno Lima", "account_owner": "Bruno Lima", "department": "Comercial", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-03", "termination_date": ""}, {"username": "carla.mendes", "name": "Carla Mendes", "account_owner": "Carla Mendes", "department": "Operacoes", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-09", "termination_date": ""}, {"username": "diego.rocha", "name": "Diego Rocha", "account_owner": "Diego Rocha", "department": "RH", "employment_status": "Desligado", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-18", "termination_date": "2026-09-22"}, {"username": "elisa.prado", "name": "Elisa Prado", "account_owner": "Elisa Prado", "department": "Suporte", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Privilegiado", "privilege_justification": "Cobertura de férias aprovada pela gestora", "privilege_type": "Temporário", "privilege_start": "2026-12-01", "privilege_end": "2027-01-15", "privilege_last_review": "", "last_login": "2026-11-26", "termination_date": ""}, {"username": "felipe.nunes", "name": "Felipe Nunes", "account_owner": "Felipe Nunes", "department": "Financeiro", "employment_status": "Ativo", "approving_manager": "Mariana Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-07", "termination_date": ""}, {"username": "gabriela.reis", "name": "Gabriela Reis", "account_owner": "Gabriela Reis", "department": "TI", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-05", "termination_date": ""}, {"username": "hugo.alves", "name": "Hugo Alves", "account_owner": "Hugo Alves", "department": "Comercial", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-07-10", "termination_date": ""}, {"username": "iara.pinto", "name": "Iara Pinto", "account_owner": "Iara Pinto", "department": "Operacoes", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-11", "termination_date": ""}, {"username": "joao.ferreira", "name": "Joao Ferreira", "account_owner": "Joao Ferreira", "department": "RH", "employment_status": "Ativo", "approving_manager": "Mariana Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-14", "termination_date": ""}, {"username": "karina.lopes", "name": "Karina Lopes", "account_owner": "Karina Lopes", "department": "Suporte", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-20", "termination_date": ""}, {"username": "lucas.barros", "name": "Lucas Barros", "account_owner": "Lucas Barros", "department": "Financeiro", "employment_status": "Ativo", "approving_manager": "", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-08", "termination_date": ""}, {"username": "marina.costa", "name": "Marina Costa", "account_owner": "Marina Costa", "department": "TI", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Privilegiado", "privilege_justification": "Aprovado para rotina do cargo; revisão trimestral", "privilege_type": "Rotina", "privilege_start": "2026-10-01", "privilege_end": "", "privilege_last_review": "2026-10-01", "last_login": "2026-11-14", "termination_date": ""}, {"username": "nelson.duarte", "name": "Nelson Duarte", "account_owner": "Nelson Duarte", "department": "Comercial", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-10", "termination_date": ""}, {"username": "olivia.ramos", "name": "Olivia Ramos", "account_owner": "Olivia Ramos", "department": "Operacoes", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-14", "termination_date": ""}, {"username": "paulo.vieira", "name": "Paulo Vieira", "account_owner": "Paulo Vieira", "department": "RH", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Privilegiado", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-10", "termination_date": ""}, {"username": "renata.melo", "name": "Renata Melo", "account_owner": "Renata Melo", "department": "Suporte", "employment_status": "Ativo", "approving_manager": "Mariana Gestora", "access_level": "Privilegiado", "privilege_justification": "Aprovado para rotina do cargo; revisão trimestral", "privilege_type": "Rotina", "privilege_start": "2026-10-01", "privilege_end": "", "privilege_last_review": "2026-10-01", "last_login": "2026-11-19", "termination_date": ""}, {"username": "sergio.teixeira", "name": "Sergio Teixeira", "account_owner": "Sergio Teixeira", "department": "Financeiro", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-04", "termination_date": ""}, {"username": "tatiana.freitas", "name": "Tatiana Freitas", "account_owner": "Tatiana Freitas", "department": "TI", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-20", "termination_date": ""}, {"username": "vinicius.cardoso", "name": "Vinicius Cardoso", "account_owner": "Vinicius Cardoso", "department": "Comercial", "employment_status": "Desligado", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-28", "termination_date": "2026-12-01"}, {"username": "aline.moraes", "name": "Aline Moraes", "account_owner": "Aline Moraes", "department": "Operacoes", "employment_status": "Ativo", "approving_manager": "Mariana Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-04", "termination_date": ""}, {"username": "caio.ribeiro", "name": "Caio Ribeiro", "account_owner": "Caio Ribeiro", "department": "RH", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-20", "termination_date": ""}, {"username": "debora.santos", "name": "Debora Santos", "account_owner": "Debora Santos", "department": "Suporte", "employment_status": "Ativo", "approving_manager": "Mariana Gestora", "access_level": "Privilegiado", "privilege_justification": "Aprovado para rotina do cargo; revisão trimestral", "privilege_type": "Rotina", "privilege_start": "2026-10-01", "privilege_end": "", "privilege_last_review": "2026-10-01", "last_login": "2026-12-14", "termination_date": ""}, {"username": "eduardo.martins", "name": "Eduardo Martins", "account_owner": "Eduardo Martins", "department": "Financeiro", "employment_status": "Ativo", "approving_manager": "", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-08-01", "termination_date": ""}, {"username": "fernanda.dias", "name": "Fernanda Dias", "account_owner": "Fernanda Dias", "department": "TI", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-17", "termination_date": ""}, {"username": "gustavo.pires", "name": "Gustavo Pires", "account_owner": "Gustavo Pires", "department": "Comercial", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Privilegiado", "privilege_justification": "Projeto aprovado pelo gestor, com prazo definido", "privilege_type": "Temporário", "privilege_start": "2026-11-01", "privilege_end": "2027-02-28", "privilege_last_review": "", "last_login": "2026-12-02", "termination_date": ""}, {"username": "helena.araujo", "name": "Helena Araujo", "account_owner": "Helena Araujo", "department": "Operacoes", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Privilegiado", "privilege_justification": "Aprovado para rotina do cargo; revisão trimestral", "privilege_type": "Rotina", "privilege_start": "2026-10-01", "privilege_end": "", "privilege_last_review": "2026-10-01", "last_login": "2026-11-24", "termination_date": ""}, {"username": "igor.nascimento", "name": "Igor Nascimento", "account_owner": "Igor Nascimento", "department": "RH", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-05", "termination_date": ""}, {"username": "julia.carvalho", "name": "Julia Carvalho", "account_owner": "Julia Carvalho", "department": "Suporte", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Privilegiado", "privilege_justification": "Teste em nova área aprovado pelo gestor, com prazo definido", "privilege_type": "Temporário", "privilege_start": "2026-12-01", "privilege_end": "2027-01-31", "privilege_last_review": "", "last_login": "2026-12-06", "termination_date": ""}, {"username": "kaique.oliveira", "name": "Kaique Oliveira", "account_owner": "Kaique Oliveira", "department": "Financeiro", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Privilegiado", "privilege_justification": "Aprovado para rotina do cargo; revisão trimestral", "privilege_type": "Rotina", "privilege_start": "2026-10-01", "privilege_end": "", "privilege_last_review": "2026-10-01", "last_login": "2026-12-17", "termination_date": ""}, {"username": "larissa.gomes", "name": "Larissa Gomes", "account_owner": "Larissa Gomes", "department": "TI", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-20", "termination_date": ""}, {"username": "marcelo.silva", "name": "Marcelo Silva", "account_owner": "Marcelo Silva", "department": "Comercial", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-15", "termination_date": ""}, {"username": "natalia.ribeiro", "name": "Natalia Ribeiro", "account_owner": "Natalia Ribeiro", "department": "Operacoes", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-26", "termination_date": ""}, {"username": "otavio.mendes", "name": "Otavio Mendes", "account_owner": "Otavio Mendes", "department": "RH", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-29", "termination_date": ""}, {"username": "patricia.lima", "name": "Patricia Lima", "account_owner": "Patricia Lima", "department": "Suporte", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-11-21", "termination_date": ""}, {"username": "rafael.costa", "name": "Rafael Costa", "account_owner": "Rafael Costa", "department": "Financeiro", "employment_status": "Ativo", "approving_manager": "Roberto Gestor", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-02", "termination_date": ""}, {"username": "simone.rocha", "name": "Simone Rocha", "account_owner": "Simone Rocha", "department": "TI", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-19", "termination_date": ""}, {"username": "thiago.almeida", "name": "Thiago Almeida", "account_owner": "Thiago Almeida", "department": "Comercial", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Privilegiado", "privilege_justification": "Aprovado para rotina do cargo; revisão trimestral", "privilege_type": "Rotina", "privilege_start": "2026-10-01", "privilege_end": "", "privilege_last_review": "2026-10-01", "last_login": "2026-12-05", "termination_date": ""}, {"username": "vanessa.prado", "name": "Vanessa Prado", "account_owner": "Vanessa Prado", "department": "Operacoes", "employment_status": "Ativo", "approving_manager": "Mariana Gestora", "access_level": "Privilegiado", "privilege_justification": "Aprovado para rotina do cargo; revisão trimestral", "privilege_type": "Rotina", "privilege_start": "2026-10-01", "privilege_end": "", "privilege_last_review": "2026-10-01", "last_login": "2026-12-15", "termination_date": ""}, {"username": "william.nunes", "name": "William Nunes", "account_owner": "William Nunes", "department": "RH", "employment_status": "Ativo", "approving_manager": "Mariana Gestora", "access_level": "Padrao", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-02", "termination_date": ""}, {"username": "admin", "name": "", "account_owner": "", "department": "TI", "employment_status": "Ativo", "approving_manager": "", "access_level": "Privilegiado", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-20", "termination_date": ""}, {"username": "suporte.externo", "name": "Conta compartilhada", "account_owner": "", "department": "Suporte", "employment_status": "Ativo", "approving_manager": "Claudia Gestora", "access_level": "Privilegiado", "privilege_justification": "", "privilege_type": "", "privilege_start": "", "privilege_end": "", "privilege_last_review": "", "last_login": "2026-12-21", "termination_date": ""}];
 let rows=JSON.parse(JSON.stringify(ORIGINAL));
 let uploaded=false;
@@ -99,10 +254,13 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function norm(v){return String(v??'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function parseAnyDate(v){v=String(v??'').trim();if(!v)return null;let m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);m=v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);if(m){const dt=new Date(+m[3],+m[2]-1,+m[1]);return dt.getDate()==+m[1]&&dt.getMonth()==+m[2]-1?dt:null}return null}
 const ALIASES={username:['username','user','usuario','login','conta','account','user name','nome de usuario','matricula'],name:['name','nome','nome completo','full name','colaborador','funcionario','employee'],account_owner:['account owner','owner','dono','dono da conta','responsavel','titular'],department:['department','departamento','setor','area','dept','depto'],employment_status:['employment status','status','situacao','vinculo'],approving_manager:['approving manager','manager','gestor','aprovador','gestor aprovador','lider','supervisor','chefe'],access_level:['access level','nivel','perfil','nivel de acesso','perfil de acesso','tipo de acesso','permissao'],privilege_justification:['privilege justification','justificativa','fundamento','justification','motivo'],privilege_type:['privilege type','tipo de privilegio','tipo privilegio'],privilege_start:['privilege start','inicio do privilegio','data inicio','inicio'],privilege_end:['privilege end','conclusao do privilegio','fim do privilegio','data fim','termino','validade'],privilege_last_review:['privilege last review','ultima revisao','last review','revisao do privilegio'],last_login:['last login','ultimo login','ultimo acesso','last access','data ultimo login'],termination_date:['termination date','desligamento','data de desligamento','data desligamento','data saida','demissao']};
-const LABELS={username:'Usuário/login',name:'Nome',account_owner:'Dono da conta',department:'Departamento',employment_status:'Status',approving_manager:'Gestor aprovador',access_level:'Nível/perfil de acesso',privilege_justification:'Justificativa do privilégio',privilege_type:'Tipo de privilégio',privilege_start:'Início do privilégio',privilege_end:'Conclusão do privilégio',privilege_last_review:'Última revisão do privilégio',last_login:'Último login/acesso',termination_date:'Data de desligamento'};
+const LABELS_I18N={
+pt:{username:'Usuário/login',name:'Nome',account_owner:'Dono da conta',department:'Departamento',employment_status:'Status',approving_manager:'Gestor aprovador',access_level:'Nível/perfil de acesso',privilege_justification:'Justificativa do privilégio',privilege_type:'Tipo de privilégio',privilege_start:'Início do privilégio',privilege_end:'Conclusão do privilégio',privilege_last_review:'Última revisão do privilégio',last_login:'Último login/acesso',termination_date:'Data de desligamento'},
+en:{username:'Username/login',name:'Name',account_owner:'Account owner',department:'Department',employment_status:'Status',approving_manager:'Approving manager',access_level:'Access level/profile',privilege_justification:'Privilege justification',privilege_type:'Privilege type',privilege_start:'Privilege start',privilege_end:'Privilege end',privilege_last_review:'Last privilege review',last_login:'Last login/access',termination_date:'Termination date'}};
+function labels(){return LABELS_I18N[LANG]}
 
 const corrected=new Set();
-const order={Confirmar:1,'Médio':2,Alto:3,'Crítico':4};
+const order={confirm:1,med:2,high:3,crit:4};
 const genericNames=new Set(['admin','administrator','root','suporte','support']);
 function d(v){return v?new Date(v+'T00:00:00'):null}
 function review(r){
@@ -113,33 +271,33 @@ function review(r){
  const last=parseAnyDate(r.last_login), termDate=parseAnyDate(r.termination_date);
  const days=last?Math.round((REF_USE-last)/86400000):null;
  const dormant=days!==null&&days>90;
- if(generic)f.push(['Alto','Conta genérica','Conta sem dono individual — nunca aceita; conta precisa ter dono.','Bloquear ou vincular a uma pessoa dona responsável.']);
+ if(generic)f.push(['high',t('r_generic_t'),t('r_generic_d'),t('r_generic_a')]);
  if(term){
-   if(last&&termDate&&last>termDate)f.push(['Crítico','Login após desligamento','Possível incidente até provar o contrário.','Bloquear já, preservar logs e investigar.']);
-   else f.push(['Alto','Ex-funcionário com acesso ativo','Sem login após a saída — é a sorte da empresa, e empresa não deve brincar com a sorte.','Bloquear já e testar o processo de desligamento.']);
+   if(last&&termDate&&last>termDate)f.push(['crit',t('r_login_after_t'),t('r_login_after_d'),t('r_login_after_a')]);
+   else f.push(['high',t('r_former_t'),t('r_former_d'),t('r_former_a')]);
  }
  if(priv){
-   const just=(r.privilege_justification||'').trim(), type=(r.privilege_type||'').toLowerCase();
-   if(!just)f.push(['Alto','Privilégio sem fundamento','Acesso privilegiado sem fundamento da liberação.','Justificar com fundamento e aprovador, reduzir ou revogar.']);
+   const just=(r.privilege_justification||'').trim(), type=norm(r.privilege_type);
+   if(!just)f.push(['high',t('r_priv_no_just_t'),t('r_priv_no_just_d'),t('r_priv_no_just_a')]);
    if(type.startsWith('tempor')){
-     if(!r.privilege_start||!r.privilege_end)f.push(['Médio','Privilégio temporário sem prazo completo','Precisa existir o dia que começou e o dia que vai concluir.','Definir início e conclusão ou revogar.']);
-     else if(parseAnyDate(r.privilege_end)<REF_USE)f.push(['Alto','Privilégio temporário vencido','Prazo acabou e o acesso continua.','Revogar já ou aprovar nova liberação com prazo.']);
-   }else if(type.startsWith('rotina')){
+     if(!r.privilege_start||!r.privilege_end)f.push(['med',t('r_priv_temp_no_term_t'),t('r_priv_temp_no_term_d'),t('r_priv_temp_no_term_a')]);
+     else if(parseAnyDate(r.privilege_end)<REF_USE)f.push(['high',t('r_priv_temp_expired_t'),t('r_priv_temp_expired_d'),t('r_priv_temp_expired_a')]);
+   }else if(type.startsWith('rotina')||type.startsWith('routine')){
      const rev=parseAnyDate(r.privilege_last_review)||parseAnyDate(r.privilege_start);
-     if(rev&&(REF_USE-rev)/86400000>90)f.push(['Médio','Revisão de privilégio vencida','Rotina sem revisão periódica há mais de 90 dias.','Gestor revisa e registra, ou revoga.']);
-   }else if(just)f.push(['Médio','Tipo de privilégio não informado','Sem saber se é rotina ou temporário, não dá pra aplicar prazo nem revisão.','Classificar o privilégio.']);
+     if(rev&&(REF_USE-rev)/86400000>90)f.push(['med',t('r_priv_review_t'),t('r_priv_review_d'),t('r_priv_review_a')]);
+   }else if(just)f.push(['med',t('r_priv_type_t'),t('r_priv_type_d'),t('r_priv_type_a')]);
  }
  if(dormant&&!term){
-   if(priv&&!mgr)f.push(['Alto','Conta dormente',`Dormente há ${days} dias, privilegiada e sem gestor aprovador.`,'Gestor confirma por escrito ou revogar.']);
-   else if(priv||!mgr)f.push(['Médio','Conta dormente',`Dormente há ${days} dias combinada com ${priv?'privilégio':'ausência de gestor aprovador'}.`,'Gestor confirma por escrito ou revogar.']);
-   else f.push(['Confirmar','Conta dormente',`Dormente há ${days} dias. Se está parada, ou a pessoa nem sabe que tem acesso ou não faz parte do trabalho dela.`,'Confirmar necessidade com o gestor.']);
+   if(priv&&!mgr)f.push(['high',t('r_dormant_t'),tpl('r_dormant_high_d',{days}),t('r_dormant_a')]);
+   else if(priv||!mgr)f.push(['med',t('r_dormant_t'),tpl('r_dormant_med_d',{days,combo:priv?t('combo_priv'):t('combo_no_mgr')}),t('r_dormant_a')]);
+   else f.push(['confirm',t('r_dormant_t'),tpl('r_dormant_confirm_d',{days}),t('r_dormant_confirm_a')]);
  }
  if(!mgr&&(!present||present.includes('approving_manager'))){
    const combined=generic||term||priv||dormant;
-   f.push(combined?['Médio','Sem gestor aprovador (combinado)','Imagine quanta coisa sem filtro foi liberada.','Identificar quem liberou e confirmar por escrito.']
-                   :['Confirmar','Sem gestor aprovador','Sinal de alerta: imagine quanta coisa sem filtro foi liberada.','Confirmar quem liberou e quem aprova.']);
+   f.push(combined?['med',t('r_no_mgr_combined_t'),t('r_no_mgr_combined_d'),t('r_no_mgr_combined_a')]
+                   :['confirm',t('r_no_mgr_t'),t('r_no_mgr_d'),t('r_no_mgr_a')]);
  }
- const sev=f.length?f.map(x=>x[0]).sort((a,b)=>order[b]-order[a])[0]:'—';
+ const sev=f.length?f.map(x=>x[0]).sort((a,b)=>order[b]-order[a])[0]:'clean';
  return {r,f,sev};
 }
 function fix(username){
@@ -152,23 +310,24 @@ function fix(username){
  else if(username==='lucas.barros'){r.approving_manager='Gestor aprovador';}
  corrected.add(username); render();
 }
-function resetAll(){rows=JSON.parse(JSON.stringify(ORIGINAL));corrected.clear();uploaded=false;REF_USE=REF;document.getElementById('uploadResult').innerHTML='';render();}
-function cls(s){return {'Crítico':'crit-t',Alto:'alto-t','Médio':'medio-t',Confirmar:'conf-t'}[s]||''}
+function resetAll(){rows=JSON.parse(JSON.stringify(ORIGINAL));corrected.clear();uploaded=false;lastUpload=null;REF_USE=REF;document.getElementById('uploadResult').innerHTML='';render();}
+function cls(s){return {crit:'crit-t',high:'alto-t',med:'medio-t',confirm:'conf-t'}[s]||''}
+function sevCap(s){return t('sev_'+s+'_cap')}
 function render(){
- const res=rows.map(review); const counts={'Crítico':0,Alto:0,'Médio':0,Confirmar:0,'—':0};
+ const res=rows.map(review); const counts={crit:0,high:0,med:0,confirm:0,clean:0};
  res.forEach(x=>counts[x.sev]++);
  document.getElementById('cards').innerHTML=
-  `<div class="card"><b>${rows.length}</b>contas</div><div class="card crit"><b>${counts['Crítico']}</b>crítico</div><div class="card alto"><b>${counts.Alto}</b>alto</div><div class="card medio"><b>${counts['Médio']}</b>médio</div><div class="card conf"><b>${counts.Confirmar}</b>confirmar</div><div class="card limpa"><b>${counts['—']}</b>limpas</div>`;
- const barData=[['Crítico',counts['Crítico'],'#ef4444'],['Alto',counts.Alto,'#f97316'],['Médio',counts['Médio'],'#eab308'],['Confirmar',counts.Confirmar,'#38bdf8'],['Limpas',counts['—'],'#22c55e']];
+  `<div class="card"><b>${rows.length}</b>${t('accounts')}</div><div class="card crit"><b>${counts.crit}</b>${t('sev_crit')}</div><div class="card alto"><b>${counts.high}</b>${t('sev_high')}</div><div class="card medio"><b>${counts.med}</b>${t('sev_med')}</div><div class="card conf"><b>${counts.confirm}</b>${t('sev_confirm')}</div><div class="card limpa"><b>${counts.clean}</b>${t('sev_clean')}</div>`;
+ const barData=[[t('sev_crit_cap'),counts.crit,'#ef4444'],[t('sev_high_cap'),counts.high,'#f97316'],[t('sev_med_cap'),counts.med,'#eab308'],[t('sev_confirm_cap'),counts.confirm,'#38bdf8'],[t('sev_clean_cap'),counts.clean,'#22c55e']];
  document.getElementById('bars').innerHTML=barData.map(([label,n,color])=>`<div class="bar-row"><span class="bar-label">${label}</span><div class="bar-track"><div class="bar-fill" style="width:${rows.length?n/rows.length*100:0}%;background:${color}"></div></div><span class="bar-count">${n}</span></div>`).join('');
  const flagged=res.filter(x=>x.f.length).sort((a,b)=>order[b.sev]-order[a.sev]);
- document.getElementById('status').textContent=corrected.size?`${corrected.size} correção(ões) simulada(s)`:'estado original';
+ document.getElementById('status').textContent=corrected.size?`${corrected.size} ${t('statusFixed')}`:t('statusOriginal');
  document.getElementById('list').innerHTML=flagged.length?flagged.map(x=>`
   <section class="item"><h3>${esc(x.r.username)}${x.r.name?' — '+esc(x.r.name):''}</h3>
-  <div class="sev ${cls(x.sev)}">${x.sev}</div>
-  ${x.f.map(f=>`<p><strong>[${esc(f[0])}] ${esc(f[1])}:</strong> ${esc(f[2])}<small>Ação do auditor: ${esc(f[3])}</small></p>`).join('')}
-  ${uploaded?'':`<button onclick="fix('${x.r.username}')">Simular correção</button>`}</section>`).join('')
-  :'<section class="item"><h3>Nenhum achado 🎉</h3><p>Todas as contas sinalizadas foram corrigidas na simulação.</p></section>';
+  <div class="sev ${cls(x.sev)}">${sevCap(x.sev)}</div>
+  ${x.f.map(f=>`<p><strong>[${esc(sevCap(f[0]))}] ${esc(f[1])}:</strong> ${esc(f[2])}<small>${t('auditorAction')}: ${esc(f[3])}</small></p>`).join('')}
+  ${uploaded?'':`<button onclick="fix('${x.r.username}')">${t('simulate')}</button>`}</section>`).join('')
+  :`<section class="item"><h3>${t('noFindings')}</h3><p>${t('noFindingsText')}</p></section>`;
 }
 
 function parseCSV(text){
@@ -189,70 +348,77 @@ function parseCSV(text){
 function qualityIssues(loadedRows,present,mapping,raw){
  const out=[];const add=(sev,title,detail,sug)=>out.push({sev,title,detail,sug});
  for(const f of ['username','account_owner','employment_status','approving_manager','access_level','last_login'])
-  if(!present.includes(f))add(f==='username'?'Alto':'Médio','Coluna faltando: '+LABELS[f],'A regra ligada a ela foi pausada ou enfraquecida.','Adicione essa coluna na exportação do sistema.');
+  if(!present.includes(f))add(f==='username'?'high':'med',t('q_missing_col')+labels()[f],t('q_missing_col_d'),t('q_missing_col_s'));
  const unmapped=Object.keys(mapping).filter(h=>!mapping[h]);
- if(unmapped.length)add('Baixo','Colunas não reconhecidas','Não foram usadas: '+unmapped.join(', ')+'.','Renomeie para um nome conhecido ou remova.');
+ if(unmapped.length)add('low',t('q_unmapped_t'),t('q_unmapped_d')+unmapped.join(', ')+'.',t('q_unmapped_s'));
  const seen={},dupRows={};raw.forEach(r=>{const k=r.map(norm).join('|');seen[k]=(seen[k]||0)+1});
  const dupCount=Object.values(seen).reduce((a,n)=>a+(n>1?n-1:0),0);
- if(dupCount)add('Médio','Linhas duplicadas',dupCount+' linha(s) repetida(s).','Remova as duplicadas na origem.');
+ if(dupCount)add('med',t('q_dup_rows_t'),dupCount+t('q_dup_rows_d'),t('q_dup_rows_s'));
  const users={};loadedRows.forEach(r=>{const u=r.username.toLowerCase();users[u]=(users[u]||0)+1});
  const dupUsers=Object.keys(users).filter(u=>users[u]>1);
- if(dupUsers.length)add('Alto','Usuário duplicado','Mesmo login em mais de uma linha: '+dupUsers.slice(0,8).join(', ')+'.','Mantenha uma linha por conta.');
+ if(dupUsers.length)add('high',t('q_dup_user_t'),t('q_dup_user_d')+dupUsers.slice(0,8).join(', ')+'.',t('q_dup_user_s'));
  for(const f of ['account_owner','employment_status','approving_manager','access_level','last_login']){
   if(!present.includes(f))continue;
   const empty=loadedRows.filter(r=>!String(r[f]||'').trim()).length;
-  if(empty)add(['account_owner','employment_status','approving_manager'].includes(f)?'Médio':'Baixo','Campo vazio: '+LABELS[f],empty+' de '+loadedRows.length+' conta(s) sem preenchimento.','Preencha na origem ou confirme com o gestor.');
+  if(empty)add(['account_owner','employment_status','approving_manager'].includes(f)?'med':'low',t('q_empty')+labels()[f],empty+tpl('q_empty_d',{total:loadedRows.length}),t('q_empty_s'));
  }
  const invalid=[],future=[];
  loadedRows.forEach((r,i)=>{for(const f of ['privilege_start','privilege_end','privilege_last_review','last_login','termination_date']){
   const v=String(r[f]||'').trim();if(!v)continue;const dt=parseAnyDate(v);
-  if(!dt)invalid.push('linha '+(i+2)+' ('+LABELS[f]+': '+v+')');
-  else if(dt>REF_USE&&['last_login','termination_date'].includes(f))future.push('linha '+(i+2)+' ('+LABELS[f]+': '+v+')');
+  if(!dt)invalid.push(t('q_line')+(i+2)+' ('+labels()[f]+': '+v+')');
+  else if(dt>REF_USE&&['last_login','termination_date'].includes(f))future.push(t('q_line')+(i+2)+' ('+labels()[f]+': '+v+')');
  }});
- if(invalid.length)add('Médio','Datas inválidas','Não deu para ler: '+invalid.slice(0,6).join('; ')+'.','Use um formato só: AAAA-MM-DD ou DD/MM/AAAA.');
- if(future.length)add('Médio','Datas no futuro','Posterior a hoje: '+future.slice(0,6).join('; ')+'.','Confira erro de digitação ou relógio do sistema.');
+ if(invalid.length)add('med',t('q_invalid_dates_t'),t('q_invalid_dates_d')+invalid.slice(0,6).join('; ')+'.',t('q_invalid_dates_s'));
+ if(future.length)add('med',t('q_future_dates_t'),t('q_future_dates_d')+future.slice(0,6).join('; ')+'.',t('q_future_dates_s'));
  const known=['ativo','active','desligado','demitido','inativo','terminated','inactive','encerrado','afastado','ferias','licenca'];
  const unknown=[...new Set(loadedRows.map(r=>r.employment_status).filter(v=>v&&!known.includes(norm(v))))];
- if(present.includes('employment_status')&&unknown.length)add('Médio','Status desconhecido','Valores não reconhecidos: '+unknown.slice(0,8).join(', ')+'.','Padronize para Ativo/Desligado.');
+ if(present.includes('employment_status')&&unknown.length)add('med',t('q_unknown_status_t'),t('q_unknown_status_d')+unknown.slice(0,8).join(', ')+'.',t('q_unknown_status_s'));
  const self=loadedRows.filter(r=>r.approving_manager&&[norm(r.username),norm(r.name)].includes(norm(r.approving_manager))).map(r=>r.username);
- if(self.length)add('Médio','Gestor igual ao próprio usuário','Autoaprovação aparente em: '+self.slice(0,8).join(', ')+'.','Registre o gestor de verdade.');
+ if(self.length)add('med',t('q_self_mgr_t'),t('q_self_mgr_d')+self.slice(0,8).join(', ')+'.',t('q_self_mgr_s'));
  const emails=loadedRows.filter(r=>r.username.includes('@'));
- if(emails.length)add('Baixo','E-mail no lugar do usuário',emails.length+' conta(s) por e-mail, ex.: '+emails.slice(0,4).map(r=>r.username).join(', ')+'.','Exporte o login próprio do sistema.');
+ if(emails.length)add('low',t('q_email_t'),emails.length+t('q_email_d')+emails.slice(0,4).map(r=>r.username).join(', ')+'.',t('q_email_s'));
  let messy=0;raw.forEach(r=>r.forEach(c=>{if(c!==c.trim()&&c.trim())messy++}));
  const mixed=loadedRows.filter(r=>r.username!==r.username.toLowerCase()).length;
- if(messy||mixed)add('Baixo','Espaços/caixa inconsistentes',[messy?messy+' célula(s) com espaço sobrando':'',mixed?mixed+' login(s) com maiúsculas':''].filter(Boolean).join(' e ')+'.','Padronize login em minúsculas, sem espaços nas pontas.');
- const ord={Alto:3,'Médio':2,Baixo:1};return out.sort((a,b)=>ord[b.sev]-ord[a.sev]);
+ if(messy||mixed)add('low',t('q_messy_t'),[messy?messy+t('q_messy_cells'):'',mixed?mixed+t('q_messy_upper'):''].filter(Boolean).join(t('q_messy_and'))+'.',t('q_messy_s'));
+ const ord={high:3,med:2,low:1};return out.sort((a,b)=>ord[b.sev]-ord[a.sev]);
 }
 async function handleFile(file){
  if(!file)return;
  const buf=await file.arrayBuffer();let text;
  try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){text=new TextDecoder('iso-8859-1').decode(buf)}
  const {grid,delim}=parseCSV(text);
- if(grid.length<2){alert('Não achei linhas de dados nessa planilha.');return}
+ if(grid.length<2){alert(t('alertNoData'));return}
  const headers=grid[0].map((h,i)=>h.trim()||('coluna_'+(i+1)));
  const aliasMap={};for(const f in ALIASES){aliasMap[norm(f)]=f;ALIASES[f].forEach(a=>aliasMap[norm(a)]=f)}
  const mapping={},used=new Set();
  headers.forEach(h=>{let f=aliasMap[norm(h)]||null;if(f&&used.has(f))f=null;if(f)used.add(f);mapping[h]=f});
  const present=[...used];
  const raw=grid.slice(1);
- rows=raw.map((cells,i)=>{const r={_present:present};Object.keys(LABELS).forEach(f=>r[f]='');
+ rows=raw.map((cells,i)=>{const r={_present:present};Object.keys(labels()).forEach(f=>r[f]='');
   headers.forEach((h,j)=>{const f=mapping[h];if(f)r[f]=String(cells[j]??'').trim()});
   if(!r.username)r.username=r.name||('linha_'+(i+2));return r});
  uploaded=true;corrected.clear();
  REF_USE=new Date();REF_USE.setHours(0,0,0,0);
- const issues=qualityIssues(rows,present,mapping,raw);
- const delimName={',':'vírgula',';':'ponto e vírgula','\t':'tab','|':'barra vertical'}[delim]||delim;
- document.getElementById('uploadResult').innerHTML=
-  '<h3>✅ '+esc(file.name)+' — '+rows.length+' contas lidas</h3>'+
-  '<p>Separador detectado: <strong>'+esc(delimName)+'</strong>. Processado 100% neste navegador; nenhum dado saiu do seu PC.</p>'+
-  '<h3>Mapeamento de colunas detectado</h3><table class="map">'+
-  headers.map(h=>'<tr><td>'+esc(h)+'</td><td>'+esc(mapping[h]?LABELS[mapping[h]]:'não usada')+'</td></tr>').join('')+'</table>'+
-  '<h3>Melhorias da própria planilha ('+issues.length+')</h3>'+
-  (issues.length?issues.map(i=>'<div class="qitem"><strong>['+esc(i.sev)+'] '+esc(i.title)+'.</strong> '+esc(i.detail)+'<br><strong>Sugestão:</strong> '+esc(i.sug)+'</div>').join('')
-                :'<div class="qitem">Nenhuma melhoria de qualidade detectada. Base limpa!</div>')+
-  '<p>Os pontos críticos da sua planilha estão nos cartões e na lista abaixo. <button class="ghost" style="color:#1d4ed8;border-color:#1d4ed8" onclick="resetAll()">Voltar aos dados de exemplo</button></p>';
+ lastUpload={fileName:file.name,delim,headers,mapping,present,raw};
+ renderUploadResult();
  render();
  document.getElementById('cards').scrollIntoView({behavior:'smooth'});
+}
+
+function renderUploadResult(){
+ if(!lastUpload)return;
+ const {fileName,delim,headers,mapping,present,raw}=lastUpload;
+ const issues=qualityIssues(rows,present,mapping,raw);
+ const delimName={',':t('delim_comma'),';':t('delim_semicolon'),'\t':t('delim_tab'),'|':t('delim_pipe')}[delim]||delim;
+ document.getElementById('uploadResult').innerHTML=
+  '<h3>✅ '+esc(fileName)+' — '+rows.length+' '+t('up_read')+'</h3>'+
+  '<p>'+t('up_delim')+' <strong>'+esc(delimName)+'</strong>. '+t('up_local')+'</p>'+
+  '<h3>'+t('up_mapping')+'</h3><table class="map">'+
+  headers.map(h=>'<tr><td>'+esc(h)+'</td><td>'+esc(mapping[h]?labels()[mapping[h]]:t('up_not_used'))+'</td></tr>').join('')+'</table>'+
+  '<h3>'+t('up_improvements')+' ('+issues.length+')</h3>'+
+  (issues.length?issues.map(i=>'<div class="qitem"><strong>['+esc(t('qsev_'+i.sev))+'] '+esc(i.title)+'.</strong> '+esc(i.detail)+'<br><strong>'+t('up_suggestion')+':</strong> '+esc(i.sug)+'</div>').join('')
+                :'<div class="qitem">'+t('up_clean')+'</div>')+
+  '<p>'+t('up_criticals')+' <button class="ghost" style="color:#1d4ed8;border-color:#1d4ed8" onclick="resetAll()">'+t('up_back_example')+'</button></p>';
 }
 document.getElementById('file').addEventListener('change',e=>handleFile(e.target.files[0]));
 const drop=document.getElementById('drop');
@@ -260,5 +426,6 @@ const drop=document.getElementById('drop');
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
 
+applyStatic();
 render();
 </script></body></html>
