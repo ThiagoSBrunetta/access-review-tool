@@ -1,0 +1,15 @@
+Usuário;Nome Completo;Setor;Status;Gestor;Perfil;Último Acesso;Data de Desligamento;Observação
+ana.souza;Ana Souza;TI;Ativo;Mariana Gestora;Padrão;20/12/2026;;ok
+BRUNO.LIMA;Bruno Lima;Comercial;Ativo;Claudia Gestora;Padrão;03/12/2026;;
+carla.mendes;Carla Mendes;Operações;Ativo;Claudia Gestora;Padrão;09/11/2026;;
+diego.rocha;Diego Rocha;RH;Desligado;Roberto Gestor;Padrão;18/11/2026;22/09/2026;conferir
+admin;;TI;Ativo;;Administrador;20/12/2026;;
+paulo.vieira;Paulo Vieira;RH;Ativo;Claudia Gestora;Privilegiado;10/12/2026;;
+hugo.alves;Hugo Alves;Comercial;Ativo;Roberto Gestor;Padrão;10/07/2026;;
+lucas.barros;Lucas Barros;Financeiro;Ativo;;Padrão;08/12/2026;;
+maria@empresa.com;Maria Silva;Financeiro;Ativo;Maria Silva;Padrão;15/12/2026;;
+joao.pedro;João Pedro;Suporte;Férias;Mariana Gestora;Padrão;01/12/2026;;
+joao.pedro;João Pedro;Suporte;Férias;Mariana Gestora;Padrão;01/12/2026;;
+rita.alves;Rita Alves;TI;Ativo;Mariana Gestora;Padrão;32/13/2026;;
+caio.reis;Caio Reis;TI;Ativo;Mariana Gestora;Padrão;10/01/2027;;
+ elisa.prado ;Elisa Prado;Suporte;Ativo;Claudia Gestora;Padrão;26/11/2026;;

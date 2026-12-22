@@ -1,0 +1,13 @@
+username,name,department,account_severity,rule,finding_severity,description,auditor_action
+diego.rocha,Diego Rocha,RH,Crítico,Login após desligamento,Crítico,Login após desligamento — possível incidente até provar o contrário.,"Bloquear já, preservar logs e investigar como possível incidente."
+hugo.alves,Hugo Alves,Comercial,Confirmar,Conta dormente,Confirmar,"Conta dormente há 165 dias — confirmar necessidade com o gestor. Se está parada, ou a pessoa nem sabe que tem acesso ou não faz parte do trabalho dela.",Confirmar necessidade/filtro com o gestor.
+lucas.barros,Lucas Barros,Financeiro,Confirmar,Sem gestor aprovador,Confirmar,Sem gestor aprovador — sinal de alerta. Imagine quanta coisa sem filtro foi liberada.,Confirmar quem liberou e quem aprova a necessidade.
+paulo.vieira,Paulo Vieira,RH,Alto,Privilégio sem fundamento,Alto,Acesso privilegiado sem fundamento da liberação.,"Justificar com fundamento e aprovador, reduzir ou revogar."
+vinicius.cardoso,Vinicius Cardoso,Comercial,Alto,Ex-funcionário com acesso ativo,Alto,"Ex-funcionário com acesso ativo, sem login após a saída. É a sorte para o lado da empresa, e empresa não deve brincar com a sorte; deve ter processos bem desenhados, funcionais e testados.",Bloquear já e testar o processo de desligamento.
+eduardo.martins,Eduardo Martins,Financeiro,Médio,Conta dormente,Médio,Conta dormente há 143 dias combinada com conta sem gestor aprovador.,Gestor confirma necessidade por escrito ou revogar.
+eduardo.martins,Eduardo Martins,Financeiro,Médio,Sem gestor aprovador (combinado),Médio,Sem gestor aprovador em conta com outro sinal de risco — imagine quanta coisa sem filtro foi liberada.,Identificar quem liberou e confirmar necessidade por escrito.
+admin,,TI,Alto,Conta genérica,Alto,Conta genérica/compartilhada sem dono individual — nunca aceita; conta precisa ter dono.,Bloquear ou vincular a uma pessoa dona responsável.
+admin,,TI,Alto,Privilégio sem fundamento,Alto,Acesso privilegiado sem fundamento da liberação.,"Justificar com fundamento e aprovador, reduzir ou revogar."
+admin,,TI,Alto,Sem gestor aprovador (combinado),Médio,Sem gestor aprovador em conta com outro sinal de risco — imagine quanta coisa sem filtro foi liberada.,Identificar quem liberou e confirmar necessidade por escrito.
+suporte.externo,Conta compartilhada,Suporte,Alto,Conta genérica,Alto,Conta genérica/compartilhada sem dono individual — nunca aceita; conta precisa ter dono.,Bloquear ou vincular a uma pessoa dona responsável.
+suporte.externo,Conta compartilhada,Suporte,Alto,Privilégio sem fundamento,Alto,Acesso privilegiado sem fundamento da liberação.,"Justificar com fundamento e aprovador, reduzir ou revogar."

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de revisão de acessos</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         margin: 0; background: #eef2f7; color: #16233a; }
+  header { background: #0b1f3a; color: #eef4ff; padding: 36px 20px 28px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 18px; }
+  header h1 { margin: 0 0 8px; font-size: 32px; }
+  header p { margin: 0; color: #bcd0ee; line-height: 1.55; max-width: 720px; }
+  main { padding: 26px 0 48px; }
+  h2 { margin: 30px 0 14px; font-size: 22px; }
+  .flow { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap;
+           margin: 22px 0 6px; }
+  .flow-box { flex: 1 1 200px; background: #fff; border: 1px solid #d7e0ee;
+               border-radius: 14px; padding: 16px; text-align: center; }
+  .flow-box strong { display: block; font-size: 17px; margin-bottom: 6px; }
+  .flow-box span { color: #475569; font-size: 14px; line-height: 1.45; }
+  .flow-arrow { align-self: center; font-size: 24px; color: #64748b; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px; }
+  .card { border-radius: 14px; padding: 18px 14px; text-align: center;
+           box-shadow: 0 1px 4px rgba(11,31,58,.08); }
+  .card-number { display: block; font-size: 40px; font-weight: 800; line-height: 1; }
+  .card-label { display: block; margin-top: 6px; font-weight: 650; }
+  .bars { background: #fff; border-radius: 14px; padding: 18px;
+           border: 1px solid #d7e0ee; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+  .bar-label { width: 140px; font-weight: 650; font-size: 14px; }
+  .bar-track { flex: 1; height: 18px; background: #e2e8f0; border-radius: 999px;
+                overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; min-width: 0; }
+  .bar-count { width: 36px; text-align: right; font-weight: 700; }
+  .finding { border-radius: 14px; padding: 18px 20px; margin: 14px 0;
+              box-shadow: 0 1px 4px rgba(11,31,58,.08); }
+  .finding h3 { margin: 0 0 4px; font-size: 19px; }
+  .dept { margin: 0 0 10px; color: #475569; font-size: 14px; }
+  .finding ul { margin: 0; padding-left: 20px; line-height: 1.6; }
+  .badge { display: inline-block; color: #fff; border-radius: 999px;
+            padding: 2px 10px; font-size: 12px; font-weight: 750;
+            vertical-align: middle; }
+  .action { color: #334155; font-weight: 600; }
+  .how { background: #fff; border: 1px solid #d7e0ee; border-radius: 14px;
+          padding: 18px 22px; line-height: 1.65; }
+  .how code { background: #eef2f7; border-radius: 6px; padding: 2px 6px;
+               font-size: 13px; }
+  .empty { background: #f0fdf4; border-radius: 14px; padding: 18px; }
+  table.map { border-collapse: collapse; width: 100%; }
+  table.map td { border-bottom: 1px solid #e2e8f0; padding: 7px 8px;
+                  font-size: 14px; }
+  .how ul { line-height: 1.65; padding-left: 20px; }
+  footer { color: #64748b; font-size: 13px; line-height: 1.6;
+            padding: 0 0 36px; }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Relatório de revisão de acessos</h1>
+  <p>42 contas analisadas · data de referência 2026-12-22.
+  Do pior achado para o menor: quem precisa de ação agora, quem confirmar
+  com o gestor e quantas contas estão limpas.</p>
+</div></header>
+<main><div class="wrap">
+  <div class="flow">
+    <div class="flow-box"><strong>📋 CSV de usuários</strong>
+      <span>Lista de contas exportada do sistema</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><strong>🔎 5 regras de auditoria</strong>
+      <span>Dono, desligamento, privilégio, dormência e aprovador</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><strong>🚨 Relatório de achados</strong>
+      <span>Severidade e ação do auditor por conta</span></div>
+  </div>
+
+  <h2>Resumo</h2>
+  <div class="cards"><div class="card" style="border-top:6px solid #c81e1e;background:#fef2f2"><span class="card-number" style="color:#c81e1e">1</span><span class="card-label">Crítico</span></div><div class="card" style="border-top:6px solid #ea580c;background:#fff7ed"><span class="card-number" style="color:#ea580c">4</span><span class="card-label">Alto</span></div><div class="card" style="border-top:6px solid #ca8a04;background:#fefce8"><span class="card-number" style="color:#ca8a04">1</span><span class="card-label">Médio</span></div><div class="card" style="border-top:6px solid #0284c7;background:#f0f9ff"><span class="card-number" style="color:#0284c7">2</span><span class="card-label">Confirmar</span></div><div class="card" style="border-top:6px solid #16a34a;background:#f0fdf4"><span class="card-number" style="color:#16a34a">34</span><span class="card-label">Sem sinalização</span></div></div>
+
+  <h2>Distribuição das contas</h2>
+  <div class="bars"><div class="bar-row"><span class="bar-label">Crítico</span><div class="bar-track"><div class="bar-fill" style="width:2.4%;background:#c81e1e"></div></div><span class="bar-count">1</span></div><div class="bar-row"><span class="bar-label">Alto</span><div class="bar-track"><div class="bar-fill" style="width:9.5%;background:#ea580c"></div></div><span class="bar-count">4</span></div><div class="bar-row"><span class="bar-label">Médio</span><div class="bar-track"><div class="bar-fill" style="width:2.4%;background:#ca8a04"></div></div><span class="bar-count">1</span></div><div class="bar-row"><span class="bar-label">Confirmar</span><div class="bar-track"><div class="bar-fill" style="width:4.8%;background:#0284c7"></div></div><span class="bar-count">2</span></div><div class="bar-row"><span class="bar-label">Sem sinalização</span><div class="bar-track"><div class="bar-fill" style="width:81.0%;background:#16a34a"></div></div><span class="bar-count">34</span></div></div>
+
+  <h2>Mapeamento de colunas detectado</h2><div class="how"><p>Formato CSV, separador <code>&#x27;,&#x27;</code>, codificação utf-8-sig. A planilha foi lida do jeito que ela está:</p><table class="map"><tr><td>username</td><td>Usuário/login</td></tr><tr><td>name</td><td>Nome</td></tr><tr><td>account_owner</td><td>Dono da conta</td></tr><tr><td>department</td><td>Departamento</td></tr><tr><td>employment_status</td><td>Status (ativo/desligado)</td></tr><tr><td>approving_manager</td><td>Gestor aprovador</td></tr><tr><td>access_level</td><td>Nível/perfil de acesso</td></tr><tr><td>privilege_justification</td><td>Justificativa do privilégio</td></tr><tr><td>privilege_type</td><td>Tipo de privilégio</td></tr><tr><td>privilege_start</td><td>Início do privilégio</td></tr><tr><td>privilege_end</td><td>Conclusão do privilégio</td></tr><tr><td>privilege_last_review</td><td>Última revisão do privilégio</td></tr><tr><td>last_login</td><td>Último login/acesso</td></tr><tr><td>termination_date</td><td>Data de desligamento</td></tr></table></div>
+  <h2>Melhorias da própria planilha</h2><div class="how"><p>Antes de corrigir as contas, vale arrumar a base: dado bagunçado esconde achado de verdade.</p><ul><li><span class="badge" style="background:#ca8a04">Médio</span> <strong>Campo vazio: Dono da conta.</strong> 2 de 42 conta(s) sem dono da conta preenchido.<br><span class="action">Sugestão: Preencha na origem ou confirme com o gestor; campo vazio vira achado ou item para confirmar.</span></li><li><span class="badge" style="background:#ca8a04">Médio</span> <strong>Campo vazio: Gestor aprovador.</strong> 3 de 42 conta(s) sem gestor aprovador preenchido.<br><span class="action">Sugestão: Preencha na origem ou confirme com o gestor; campo vazio vira achado ou item para confirmar.</span></li></ul></div>
+
+  <h2>Achados, do pior para o menor</h2>
+  <article class="finding" style="border-left:8px solid #c81e1e;background:#fef2f2"><h3>diego.rocha — Diego Rocha <span class="badge" style="background:#c81e1e">Crítico</span></h3><p class="dept">Departamento: RH</p><ul><li><span class="badge" style="background:#c81e1e">Crítico</span> <strong>Login após desligamento.</strong> Login após desligamento — possível incidente até provar o contrário.<br><span class="action">Ação do auditor: Bloquear já, preservar logs e investigar como possível incidente.</span></li></ul></article><article class="finding" style="border-left:8px solid #ea580c;background:#fff7ed"><h3>paulo.vieira — Paulo Vieira <span class="badge" style="background:#ea580c">Alto</span></h3><p class="dept">Departamento: RH</p><ul><li><span class="badge" style="background:#ea580c">Alto</span> <strong>Privilégio sem fundamento.</strong> Acesso privilegiado sem fundamento da liberação.<br><span class="action">Ação do auditor: Justificar com fundamento e aprovador, reduzir ou revogar.</span></li></ul></article><article class="finding" style="border-left:8px solid #ea580c;background:#fff7ed"><h3>vinicius.cardoso — Vinicius Cardoso <span class="badge" style="background:#ea580c">Alto</span></h3><p class="dept">Departamento: Comercial</p><ul><li><span class="badge" style="background:#ea580c">Alto</span> <strong>Ex-funcionário com acesso ativo.</strong> Ex-funcionário com acesso ativo, sem login após a saída. É a sorte para o lado da empresa, e empresa não deve brincar com a sorte; deve ter processos bem desenhados, funcionais e testados.<br><span class="action">Ação do auditor: Bloquear já e testar o processo de desligamento.</span></li></ul></article><article class="finding" style="border-left:8px solid #ea580c;background:#fff7ed"><h3>admin <span class="badge" style="background:#ea580c">Alto</span></h3><p class="dept">Departamento: TI</p><ul><li><span class="badge" style="background:#ea580c">Alto</span> <strong>Conta genérica.</strong> Conta genérica/compartilhada sem dono individual — nunca aceita; conta precisa ter dono.<br><span class="action">Ação do auditor: Bloquear ou vincular a uma pessoa dona responsável.</span></li><li><span class="badge" style="background:#ea580c">Alto</span> <strong>Privilégio sem fundamento.</strong> Acesso privilegiado sem fundamento da liberação.<br><span class="action">Ação do auditor: Justificar com fundamento e aprovador, reduzir ou revogar.</span></li><li><span class="badge" style="background:#ca8a04">Médio</span> <strong>Sem gestor aprovador (combinado).</strong> Sem gestor aprovador em conta com outro sinal de risco — imagine quanta coisa sem filtro foi liberada.<br><span class="action">Ação do auditor: Identificar quem liberou e confirmar necessidade por escrito.</span></li></ul></article><article class="finding" style="border-left:8px solid #ea580c;background:#fff7ed"><h3>suporte.externo — Conta compartilhada <span class="badge" style="background:#ea580c">Alto</span></h3><p class="dept">Departamento: Suporte</p><ul><li><span class="badge" style="background:#ea580c">Alto</span> <strong>Conta genérica.</strong> Conta genérica/compartilhada sem dono individual — nunca aceita; conta precisa ter dono.<br><span class="action">Ação do auditor: Bloquear ou vincular a uma pessoa dona responsável.</span></li><li><span class="badge" style="background:#ea580c">Alto</span> <strong>Privilégio sem fundamento.</strong> Acesso privilegiado sem fundamento da liberação.<br><span class="action">Ação do auditor: Justificar com fundamento e aprovador, reduzir ou revogar.</span></li></ul></article><article class="finding" style="border-left:8px solid #ca8a04;background:#fefce8"><h3>eduardo.martins — Eduardo Martins <span class="badge" style="background:#ca8a04">Médio</span></h3><p class="dept">Departamento: Financeiro</p><ul><li><span class="badge" style="background:#ca8a04">Médio</span> <strong>Conta dormente.</strong> Conta dormente há 143 dias combinada com conta sem gestor aprovador.<br><span class="action">Ação do auditor: Gestor confirma necessidade por escrito ou revogar.</span></li><li><span class="badge" style="background:#ca8a04">Médio</span> <strong>Sem gestor aprovador (combinado).</strong> Sem gestor aprovador em conta com outro sinal de risco — imagine quanta coisa sem filtro foi liberada.<br><span class="action">Ação do auditor: Identificar quem liberou e confirmar necessidade por escrito.</span></li></ul></article><article class="finding" style="border-left:8px solid #0284c7;background:#f0f9ff"><h3>hugo.alves — Hugo Alves <span class="badge" style="background:#0284c7">Confirmar</span></h3><p class="dept">Departamento: Comercial</p><ul><li><span class="badge" style="background:#0284c7">Confirmar</span> <strong>Conta dormente.</strong> Conta dormente há 165 dias — confirmar necessidade com o gestor. Se está parada, ou a pessoa nem sabe que tem acesso ou não faz parte do trabalho dela.<br><span class="action">Ação do auditor: Confirmar necessidade/filtro com o gestor.</span></li></ul></article><article class="finding" style="border-left:8px solid #0284c7;background:#f0f9ff"><h3>lucas.barros — Lucas Barros <span class="badge" style="background:#0284c7">Confirmar</span></h3><p class="dept">Departamento: Financeiro</p><ul><li><span class="badge" style="background:#0284c7">Confirmar</span> <strong>Sem gestor aprovador.</strong> Sem gestor aprovador — sinal de alerta. Imagine quanta coisa sem filtro foi liberada.<br><span class="action">Ação do auditor: Confirmar quem liberou e quem aprova a necessidade.</span></li></ul></article>
+
+  <h2>Como usar</h2>
+  <div class="how">
+    <ol>
+      <li>Exporte a lista de usuários do sistema em CSV.</li>
+      <li>Rode <code>python3 access_review.py usuarios.csv --output-html relatorio.html</code>.</li>
+      <li>Abra o <code>relatorio.html</code> no navegador e trate primeiro o crítico.</li>
+    </ol>
+    <p>Conta precisa ter dono. Empresa não deve brincar com a sorte.
+    E sem gestor aprovador, imagine quanta coisa sem filtro foi liberada.</p>
+  </div>
+</div></main>
+<footer><div class="wrap">
+  Gerado pela Access Review Tool — regras de revisão de acessos ligadas ao
+  raciocínio do SOC 2 CC6. Dados de exemplo são fictícios.
+</div></footer>
+</body>
+</html>
